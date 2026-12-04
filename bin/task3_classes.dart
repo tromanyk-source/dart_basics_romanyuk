@@ -1,4 +1,5 @@
 import 'package:dart_basics_romanyuk/models/course.dart';
+import 'package:dart_basics_romanyuk/models/person.dart';
 import 'package:dart_basics_romanyuk/models/professor.dart';
 import 'package:dart_basics_romanyuk/models/student.dart';
 import 'package:dart_basics_romanyuk/models/university.dart';
@@ -72,6 +73,11 @@ void runUniversityDemo() {
     );
     university.updateStudent(updatedStudent);
     print('Updated student record: $updatedStudent');
+  }
+
+  print('People and their roles:');
+  for (final person in <Person>[student, professor]) {
+    print('${person.role}: ${person.fullName}, age ${person.age}');
   }
 
   print('Statistics: ${university.generateStatistics()}');

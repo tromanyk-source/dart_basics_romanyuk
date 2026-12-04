@@ -1,6 +1,8 @@
 import 'dart:convert';
 
 import 'package:dart_basics_romanyuk/models/course.dart';
+import 'package:dart_basics_romanyuk/models/person.dart';
+import 'package:dart_basics_romanyuk/models/professor.dart';
 import 'package:dart_basics_romanyuk/models/student.dart';
 import 'package:dart_basics_romanyuk/models/university.dart';
 import 'package:test/test.dart';
@@ -19,6 +21,26 @@ Student _student({
 );
 
 void main() {
+  test('uses the Person interface for different roles', () {
+    final people = <Person>[
+      _student(),
+      Professor(
+        id: 'P101',
+        firstName: 'Olena',
+        lastName: 'Koval',
+        birthDate: DateTime(1982, 4, 12),
+        department: 'Computer Science',
+        salary: 42000,
+      ),
+    ];
+
+    expect(people.map((person) => person.role), ['Student', 'Professor']);
+    expect(people.map((person) => person.fullName), [
+      'Taras Romanyuk',
+      'Olena Koval',
+    ]);
+  });
+
   group('Student', () {
     test('calculates GPA and passed courses from percentage grades', () {
       final student = _student(
