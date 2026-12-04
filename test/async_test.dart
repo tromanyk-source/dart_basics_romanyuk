@@ -40,5 +40,44 @@ void main() {
 
       expect(loaded, students);
     });
+
+    test('rejects invalid JSON and JSON that is not an array', () async {
+      final temporaryDirectory =
+          await Directory.systemTemp.createTemp('dart_async_test_');
+      addTearDown(() async {
+        await temporaryDirectory.delete(recursive: true);
+      });
+
+      final malformedJson =
+          '${temporaryDirectory.path}${Platform.pathSeparator}malformed.json';
+      await File(malformedJson).writeAsString('{invalid');
+      await expectLater(
+        async_demo.loadStudentsFromFile(malformedJson),
+        throwsFormatException,
+      );
+
+      final jsonObject =
+          '${temporaryDirectory.path}${Platform.pathSeparator}object.json';
+      await File(jsonObject).writeAsString('{"student":"S101"}');
+      await expectLater(
+        async_demo.loadStudentsFromFile(jsonObject),
+        throwsFormatException,
+      );
+    });
+
+    test('surfaces file read errors', () async {
+      final temporaryDirectory =
+          await Directory.systemTemp.createTemp('dart_async_test_');
+      addTearDown(() async {
+        await temporaryDirectory.delete(recursive: true);
+      });
+      final missingFile =
+          '${temporaryDirectory.path}${Platform.pathSeparator}missing.json';
+
+      await expectLater(
+        async_demo.loadStudentsFromFile(missingFile),
+        throwsA(isA<FileSystemException>()),
+      );
+    });
   });
 }
