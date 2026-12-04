@@ -13,6 +13,7 @@
 ## Структура проєкту
 
 - `bin/task1_variables.dart` — приклади змінних, типів даних і базових операцій;
+- `bin/task2_functions.dart` — звичайні функції, рекурсія, колекційні методи та аналіз тексту;
 - `pubspec.yaml` — налаштування Dart-проєкту;
 - `analysis_options.yaml` — налаштування статичного аналізу.
 
@@ -25,6 +26,7 @@
 ```shell
 dart pub get
 dart run bin/task1_variables.dart
+dart run bin/task2_functions.dart
 ```
 
 Інші програми можна запустити так само, замінивши назву файлу на потрібну з папки `bin/`.
