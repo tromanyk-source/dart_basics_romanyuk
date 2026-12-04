@@ -25,6 +25,7 @@
 - `docs/university-class-diagram.md` — UML-діаграма класів університету;
 - `docs/screenshots/` — інструкція та скриншоти фактичних запусків;
 - `docs/data-analysis.md` — формат CSV та опис звіту аналізу;
+- `docs/code-quality.md` — команди перевірки, покриття та вимірювання часу;
 - `pubspec.yaml` — налаштування Dart-проєкту;
 - `analysis_options.yaml` — налаштування статичного аналізу.
 
@@ -73,4 +74,6 @@ dart test
 UML-діаграма класів системи університету: [`docs/university-class-diagram.md`](docs/university-class-diagram.md).
 Як збирати скриншоти запуску, описано в
 [`docs/screenshots/README.md`](docs/screenshots/README.md).
+Команди для аналізу, тестів і покриття зібрані в
+[`docs/code-quality.md`](docs/code-quality.md).
 
