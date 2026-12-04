@@ -73,4 +73,4 @@ dart test
 UML-діаграма класів системи університету: [`docs/university-class-diagram.md`](docs/university-class-diagram.md).
 Як збирати скриншоти запуску, описано в
 [`docs/screenshots/README.md`](docs/screenshots/README.md).
-Опис формату даних і звіту програми 4: [`docs/data-analysis.md`](docs/data-analysis.md).
+

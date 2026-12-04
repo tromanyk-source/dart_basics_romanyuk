@@ -51,6 +51,7 @@ classDiagram
         +List~Professor~ professors
         +List~Course~ courses
         +addStudent(Student student)
+        +updateStudent(Student updatedStudent)
         +removeStudent(String studentId)
         +findStudentById(String id) Student
         +getStudentsByCourse(String courseId) List~Student~

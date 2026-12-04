@@ -77,7 +77,7 @@ void main() {
       );
     });
 
-    test('manages students and reports university statistics', () {
+    test('creates, reads, updates, and removes students', () {
       final university = University(name: 'Dart University');
       final student = _student(
         courses: ['DART101'],
@@ -87,9 +87,24 @@ void main() {
       university.addStudent(student);
       expect(university.findStudentById('S101'), same(student));
       expect(university.getStudentsByCourse('DART101'), [student]);
+      expect(() => university.addStudent(student), throwsStateError);
+
+      final updatedStudent = Student(
+        id: student.id,
+        firstName: 'Taras',
+        lastName: 'Updated',
+        birthDate: student.birthDate,
+        enrolledCourses: student.enrolledCourses,
+        grades: student.grades,
+      );
+      university.updateStudent(updatedStudent);
+      expect(university.findStudentById('S101'), same(updatedStudent));
       expect(university.generateStatistics()['studentCount'], 1);
       expect(university.generateStatistics()['averageGpa'], 4.0);
-      expect(() => university.addStudent(student), throwsStateError);
+      expect(
+        () => university.updateStudent(_student(id: 'S999')),
+        throwsArgumentError,
+      );
 
       university.removeStudent('S101');
       expect(university.findStudentById('S101'), isNull);

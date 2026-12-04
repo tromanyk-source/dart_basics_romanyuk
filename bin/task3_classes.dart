@@ -59,5 +59,20 @@ void runUniversityDemo() {
   print(student);
   print('Passed courses: ${student.getPassedCourses()}');
   print('Available courses: $availableCourses');
+
+  if (availableCourses.isNotEmpty) {
+    final nextCourse = availableCourses.first;
+    final updatedStudent = Student(
+      id: student.id,
+      firstName: student.firstName,
+      lastName: student.lastName,
+      birthDate: student.birthDate,
+      enrolledCourses: [...student.enrolledCourses, nextCourse.id],
+      grades: {...student.grades, nextCourse.id: 88},
+    );
+    university.updateStudent(updatedStudent);
+    print('Updated student record: $updatedStudent');
+  }
+
   print('Statistics: ${university.generateStatistics()}');
 }

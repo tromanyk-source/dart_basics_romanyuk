@@ -28,6 +28,20 @@ class University {
     students.removeWhere((student) => student.id == studentId);
   }
 
+  void updateStudent(Student updatedStudent) {
+    final studentIndex = students.indexWhere(
+      (student) => student.id == updatedStudent.id,
+    );
+    if (studentIndex == -1) {
+      throw ArgumentError.value(
+        updatedStudent.id,
+        'studentId',
+        'Student not found.',
+      );
+    }
+    students[studentIndex] = updatedStudent;
+  }
+
   Student? findStudentById(String id) {
     for (final student in students) {
       if (student.id == id) {
