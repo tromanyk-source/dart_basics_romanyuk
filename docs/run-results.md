@@ -46,8 +46,8 @@ Report saved to output/data_analysis_report.json.
 
 ```text
 Loaded students concurrently: 3
-Fetch time: concurrent 344 ms, sequential 501 ms
-Processing time: sequential 336 ms, concurrent 118 ms
+Fetch time: concurrent 172 ms, sequential 477 ms
+Processing time: sequential 330 ms, concurrent 109 ms
 Saved 3 processed records to output/processed_students.json.
 ```
 
