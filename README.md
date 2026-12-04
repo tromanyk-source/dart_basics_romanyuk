@@ -14,6 +14,8 @@
 
 - `bin/task1_variables.dart` — приклади змінних, типів даних і базових операцій;
 - `bin/task2_functions.dart` — звичайні функції, рекурсія, колекційні методи та аналіз тексту;
+- `bin/task3_classes.dart` — демонстрація університету, студентів, курсів і викладачів;
+- `lib/models/` — моделі людей, студентів, викладачів, курсів та університету;
 - `pubspec.yaml` — налаштування Dart-проєкту;
 - `analysis_options.yaml` — налаштування статичного аналізу.
 
@@ -27,6 +29,7 @@
 dart pub get
 dart run bin/task1_variables.dart
 dart run bin/task2_functions.dart
+dart run bin/task3_classes.dart
 ```
 
 Інші програми можна запустити так само, замінивши назву файлу на потрібну з папки `bin/`.
