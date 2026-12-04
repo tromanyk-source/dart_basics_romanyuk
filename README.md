@@ -22,6 +22,7 @@
 - `data/students.csv` — приклад CSV-файлу з даними студентів;
 - `data/students.json` — приклад JSON-файлу для асинхронної обробки;
 - `test/` — unit-тести функцій, моделей, обробки даних та асинхронних операцій;
+- `docs/university-class-diagram.md` — UML-діаграма класів університету;
 - `pubspec.yaml` — налаштування Dart-проєкту;
 - `analysis_options.yaml` — налаштування статичного аналізу.
 
@@ -46,3 +47,6 @@ dart run bin/task5_async.dart
 `output/processed_students.json`.
 
 Unit-тести можна запустити командою `dart test`.
+
+UML-діаграма системи університету доступна в
+[`docs/university-class-diagram.md`](docs/university-class-diagram.md).
