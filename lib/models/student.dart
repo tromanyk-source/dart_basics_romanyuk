@@ -59,8 +59,8 @@ class Student extends Person {
   };
 
   factory Student.fromJson(Map<String, dynamic> json) {
-    final courses =
-        (json['enrolledCourses'] as List<dynamic>? ?? const []).cast<String>();
+    final courses = (json['enrolledCourses'] as List<dynamic>? ?? const [])
+        .cast<String>();
     final rawGrades = json['grades'] as Map<String, dynamic>? ?? const {};
 
     return Student(
@@ -70,8 +70,7 @@ class Student extends Person {
       birthDate: DateTime.parse(json['birthDate'] as String),
       enrolledCourses: courses,
       grades: rawGrades.map(
-        (courseId, grade) =>
-            MapEntry(courseId, (grade as num).toDouble()),
+        (courseId, grade) => MapEntry(courseId, (grade as num).toDouble()),
       ),
     );
   }

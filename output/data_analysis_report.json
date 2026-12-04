@@ -1,0 +1,50 @@
+[
+  {
+    "section": "university",
+    "name": "Dart University",
+    "statistics": {
+      "studentCount": 4,
+      "professorCount": 0,
+      "courseCount": 2,
+      "averageGpa": 3.3000000000000003
+    }
+  },
+  {
+    "section": "studentsByGpa",
+    "students": [
+      {
+        "id": "S101",
+        "name": "Taras Romanyuk",
+        "gpa": 3.85
+      },
+      {
+        "id": "S102",
+        "name": "Olena Koval",
+        "gpa": 3.7
+      },
+      {
+        "id": "S103",
+        "name": "Maksym Melnyk",
+        "gpa": 3.65
+      },
+      {
+        "id": "S104",
+        "name": "Anna Shevchenko",
+        "gpa": 2.0
+      }
+    ]
+  },
+  {
+    "section": "averageGradesByCourse",
+    "grades": {
+      "DART101": 79.25,
+      "FLUTTER101": 91.0
+    }
+  },
+  {
+    "section": "commonCourses",
+    "courses": [
+      "DART101"
+    ]
+  }
+]

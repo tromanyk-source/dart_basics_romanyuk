@@ -39,9 +39,7 @@ Future<Map<String, Object?>> fetchStudentData(String studentId) async {
   return Map<String, Object?>.of(student);
 }
 
-Future<List<Map<String, Object?>>> loadStudentsFromFile(
-  String filename,
-) async {
+Future<List<Map<String, Object?>>> loadStudentsFromFile(String filename) async {
   final contents = await File(filename).readAsString();
   final decoded = jsonDecode(contents);
   if (decoded is! List) {
@@ -50,7 +48,9 @@ Future<List<Map<String, Object?>>> loadStudentsFromFile(
 
   return decoded.map((record) {
     if (record is! Map<String, dynamic>) {
-      throw FormatException('Each student record in "$filename" must be an object.');
+      throw FormatException(
+        'Each student record in "$filename" must be an object.',
+      );
     }
     return Map<String, Object?>.from(record);
   }).toList();
@@ -100,9 +100,7 @@ Future<void> demonstrateFutures() async {
   }
 
   try {
-    await fetchStudentData('S101').timeout(
-      const Duration(milliseconds: 1),
-    );
+    await fetchStudentData('S101').timeout(const Duration(milliseconds: 1));
   } on TimeoutException {
     print('Handled request timeout.');
   }

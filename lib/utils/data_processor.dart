@@ -99,9 +99,7 @@ class DataProcessor {
     return commonCourses;
   }
 
-  static Map<int, List<Student>> groupStudentsByYear(
-    List<Student> students,
-  ) {
+  static Map<int, List<Student>> groupStudentsByYear(List<Student> students) {
     // Student has no enrollment year, so group by birth year.
     final groups = <int, List<Student>>{};
     for (final student in students) {
@@ -168,9 +166,8 @@ class DataProcessor {
 
   static Map<String, double> _parseGrades(String value) {
     final grades = <String, double>{};
-    for (final entry in value
-        .split(';')
-        .where((entry) => entry.trim().isNotEmpty)) {
+    for (final entry
+        in value.split(';').where((entry) => entry.trim().isNotEmpty)) {
       final separator = entry.indexOf(':');
       if (separator <= 0 || separator == entry.length - 1) {
         throw FormatException('Invalid grade entry "$entry".');
@@ -179,10 +176,7 @@ class DataProcessor {
       final courseId = entry.substring(0, separator).trim();
       final gradeText = entry.substring(separator + 1).trim();
       final grade = double.tryParse(gradeText);
-      if (courseId.isEmpty ||
-          grade == null ||
-          grade < 0 ||
-          grade > 100) {
+      if (courseId.isEmpty || grade == null || grade < 0 || grade > 100) {
         throw FormatException('Invalid grade entry "$entry".');
       }
       grades[courseId] = grade;

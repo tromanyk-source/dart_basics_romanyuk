@@ -62,10 +62,7 @@ void main() {
     });
 
     test('round-trips JSON data', () {
-      final student = _student(
-        courses: ['DART101'],
-        grades: {'DART101': 95},
-      );
+      final student = _student(courses: ['DART101'], grades: {'DART101': 95});
       final json = jsonDecode(jsonEncode(student.toJson()));
       final restored = Student.fromJson(json as Map<String, dynamic>);
 
@@ -78,10 +75,7 @@ void main() {
 
   group('Courses and university', () {
     test('checks prerequisites against passed courses', () {
-      final student = _student(
-        courses: ['DART101'],
-        grades: {'DART101': 75},
-      );
+      final student = _student(courses: ['DART101'], grades: {'DART101': 75});
       final advancedCourse = Course(
         id: 'DART201',
         name: 'Advanced Dart',
@@ -101,10 +95,7 @@ void main() {
 
     test('creates, reads, updates, and removes students', () {
       final university = University(name: 'Dart University');
-      final student = _student(
-        courses: ['DART101'],
-        grades: {'DART101': 95},
-      );
+      final student = _student(courses: ['DART101'], grades: {'DART101': 95});
 
       university.addStudent(student);
       expect(university.findStudentById('S101'), same(student));

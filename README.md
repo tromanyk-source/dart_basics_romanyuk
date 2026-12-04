@@ -26,6 +26,8 @@
 - `docs/screenshots/` — інструкція та скриншоти фактичних запусків;
 - `docs/data-analysis.md` — формат CSV та опис звіту аналізу;
 - `docs/code-quality.md` — команди перевірки, покриття та вимірювання часу;
+- `docs/run-results.md` — вибрані результати запуску програм і тестів;
+- `docs/coverage.lcov` — звіт покриття коду тестами;
 - `pubspec.yaml` — налаштування Dart-проєкту;
 - `analysis_options.yaml` — налаштування статичного аналізу.
 
@@ -76,4 +78,5 @@ UML-діаграма класів системи університету: [`doc
 [`docs/screenshots/README.md`](docs/screenshots/README.md).
 Команди для аналізу, тестів і покриття зібрані в
 [`docs/code-quality.md`](docs/code-quality.md).
+Вибрані результати фактичного запуску: [`docs/run-results.md`](docs/run-results.md).
 

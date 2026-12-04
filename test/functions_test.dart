@@ -1,4 +1,4 @@
-import 'package:dart_basics_romanyuk/bin/task2_functions.dart' as functions;
+import '../bin/task2_functions.dart' as functions;
 import 'package:test/test.dart';
 
 void main() {
@@ -9,10 +9,7 @@ void main() {
     });
 
     test('rejects an empty list when calculating an average', () {
-      expect(
-        () => functions.calculateAverage([]),
-        throwsArgumentError,
-      );
+      expect(() => functions.calculateAverage([]), throwsArgumentError);
     });
 
     test('formats names and counts words and characters', () {
@@ -24,10 +21,10 @@ void main() {
         functions.formatName('Taras', 'Romanyuk', uppercase: true),
         'TARAS ROMANYUK',
       );
-      expect(
-        functions.analyzeText('Dart functions are useful'),
-        {'words': 4, 'characters': 25},
-      );
+      expect(functions.analyzeText('Dart functions are useful'), {
+        'words': 4,
+        'characters': 25,
+      });
     });
   });
 

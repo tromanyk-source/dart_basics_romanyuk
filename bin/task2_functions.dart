@@ -79,10 +79,7 @@ Map<String, int> analyzeText(String text) {
       ? <String>[]
       : trimmedText.split(RegExp(r'\s+'));
 
-  return {
-    'words': words.length,
-    'characters': text.length,
-  };
+  return {'words': words.length, 'characters': text.length};
 }
 
 int fibonacci(int n) {

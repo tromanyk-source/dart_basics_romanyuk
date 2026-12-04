@@ -1,4 +1,7 @@
+import 'dart:convert';
+
 import 'package:dart_basics_romanyuk/models/student.dart';
+import 'package:dart_basics_romanyuk/models/university.dart';
 import 'package:dart_basics_romanyuk/utils/data_processor.dart';
 import 'package:dart_basics_romanyuk/utils/csv_parser.dart';
 import 'package:test/test.dart';
@@ -21,10 +24,10 @@ void main() {
   group('Collection processing', () {
     test('filters even numbers and counts words case-insensitively', () {
       expect(DataProcessor.filterEvenNumbers([1, 2, 4, 7]), [2, 4]);
-      expect(
-        DataProcessor.countWords('Dart, dart! Maps.'),
-        {'dart': 2, 'maps': 1},
-      );
+      expect(DataProcessor.countWords('Dart, dart! Maps.'), {
+        'dart': 2,
+        'maps': 1,
+      });
     });
 
     test('sorts students by GPA without changing the source list', () {
@@ -59,26 +62,41 @@ void main() {
         _student('S102', 2003, [], {'DART101': 100}),
       ];
 
-      expect(
-        DataProcessor.calculateAverageGradesByCourse(students),
-        {'DART101': 90, 'DART201': 90},
+      expect(DataProcessor.calculateAverageGradesByCourse(students), {
+        'DART101': 90,
+        'DART201': 90,
+      });
+    });
+
+    test('generates a JSON-serializable university report', () {
+      final university = University(
+        name: 'Dart University',
+        students: [
+          _student('S101', 2004, ['DART101'], {'DART101': 92}),
+        ],
       );
+
+      final report = DataProcessor.generateReport(university);
+      final decodedReport = jsonDecode(jsonEncode(report)) as List<dynamic>;
+
+      expect(decodedReport.first['name'], 'Dart University');
+      expect(decodedReport.first['statistics']['studentCount'], 1);
+      expect(decodedReport[1]['students'].first['id'], 'S101');
+      expect(decodedReport[2]['grades']['DART101'], 92);
     });
   });
 
   group('CSV processing', () {
     test('parses quoted fields and escaped quotation marks', () {
-      expect(
-        CsvParser.parse('id,note\nS1,"A ""quoted"" note, here"'),
-        [
-          ['id', 'note'],
-          ['S1', 'A "quoted" note, here'],
-        ],
-      );
+      expect(CsvParser.parse('id,note\nS1,"A ""quoted"" note, here"'), [
+        ['id', 'note'],
+        ['S1', 'A "quoted" note, here'],
+      ]);
     });
 
     test('creates students from CSV headers and records', () {
-      const csv = 'id,firstName,lastName,birthDate,enrolledCourses,grades\n'
+      const csv =
+          'id,firstName,lastName,birthDate,enrolledCourses,grades\n'
           'S101,"Taras, Ivan",Romanyuk,2004-03-12,DART101,DART101:92';
 
       final students = DataProcessor.parseStudentsCsv(csv);
