@@ -21,6 +21,7 @@
 - `lib/utils/data_processor.dart` — фільтрація, групування та аналіз даних студентів;
 - `data/students.csv` — приклад CSV-файлу з даними студентів;
 - `data/students.json` — приклад JSON-файлу для асинхронної обробки;
+- `test/` — unit-тести функцій, моделей, обробки даних та асинхронних операцій;
 - `pubspec.yaml` — налаштування Dart-проєкту;
 - `analysis_options.yaml` — налаштування статичного аналізу.
 
@@ -43,3 +44,5 @@ dart run bin/task5_async.dart
 `output/data_analysis_report.json`.
 Програма 5 читає `data/students.json` і зберігає оброблені дані в
 `output/processed_students.json`.
+
+Unit-тести можна запустити командою `dart test`.
