@@ -1,3 +1,6 @@
+import 'dart:convert';
+import 'dart:io';
+
 import 'package:dart_basics_romanyuk/models/course.dart';
 import 'package:dart_basics_romanyuk/models/student.dart';
 import 'package:dart_basics_romanyuk/models/university.dart';
@@ -61,31 +64,39 @@ void demonstrateMaps() {
 
 void demonstrateAdvancedOperations() {
   print('\n-- Advanced operations --');
-  final students = _sampleStudents();
+  final csv = File('data/students.csv').readAsStringSync();
+  final students = DataProcessor.parseStudentsCsv(csv);
+  final courseIds = students
+      .expand((student) => student.enrolledCourses)
+      .toSet();
   final university = University(
     name: 'Dart University',
     students: students,
-    courses: [
-      Course(
-        id: 'DART101',
-        name: 'Dart Fundamentals',
-        description: 'Language basics',
-        credits: 4,
-        instructor: 'Olena Koval',
-      ),
-      Course(
-        id: 'FLUTTER101',
-        name: 'Flutter Basics',
-        description: 'Building user interfaces',
-        credits: 3,
-        instructor: 'Olena Koval',
-      ),
-    ],
+    courses: courseIds
+        .map(
+          (id) => Course(
+            id: id,
+            name: id,
+            description: 'Imported from the student CSV data',
+            credits: 3,
+            instructor: 'Not specified',
+          ),
+        )
+        .toList(),
   );
 
-  for (final section in DataProcessor.generateReport(university)) {
+  final report = DataProcessor.generateReport(university);
+  final outputDirectory = Directory('output')..createSync(recursive: true);
+  final reportFile = File('${outputDirectory.path}/data_analysis_report.json');
+  reportFile.writeAsStringSync(
+    const JsonEncoder.withIndent('  ').convert(report),
+  );
+
+  print('Loaded ${students.length} students from data/students.csv.');
+  for (final section in report) {
     print(section);
   }
+  print('Report saved to ${reportFile.path}.');
 }
 
 List<Student> _sampleStudents() => [
