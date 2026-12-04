@@ -1,0 +1,31 @@
+[
+  {
+    "id": "S101",
+    "firstName": "Taras",
+    "lastName": "Romanyuk",
+    "courses": ["DART101", "FLUTTER101"],
+    "grades": {
+      "DART101": 92,
+      "FLUTTER101": 87
+    }
+  },
+  {
+    "id": "S102",
+    "firstName": "Olena",
+    "lastName": "Koval",
+    "courses": ["DART101"],
+    "grades": {
+      "DART101": 84
+    }
+  },
+  {
+    "id": "S103",
+    "firstName": "Maksym",
+    "lastName": "Melnyk",
+    "courses": ["DART101", "FLUTTER101"],
+    "grades": {
+      "DART101": 78,
+      "FLUTTER101": 95
+    }
+  }
+]

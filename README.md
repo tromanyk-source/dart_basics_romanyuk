@@ -16,9 +16,11 @@
 - `bin/task2_functions.dart` — звичайні функції, рекурсія, колекційні методи та аналіз тексту;
 - `bin/task3_classes.dart` — демонстрація університету, студентів, курсів і викладачів;
 - `bin/task4_collections.dart` — приклади списків, множин, мап і обробки даних;
+- `bin/task5_async.dart` — асинхронні запити, потоки та робота з JSON-файлами;
 - `lib/models/` — моделі людей, студентів, викладачів, курсів та університету;
 - `lib/utils/data_processor.dart` — фільтрація, групування та аналіз даних студентів;
 - `data/students.csv` — приклад CSV-файлу з даними студентів;
+- `data/students.json` — приклад JSON-файлу для асинхронної обробки;
 - `pubspec.yaml` — налаштування Dart-проєкту;
 - `analysis_options.yaml` — налаштування статичного аналізу.
 
@@ -34,7 +36,10 @@ dart run bin/task1_variables.dart
 dart run bin/task2_functions.dart
 dart run bin/task3_classes.dart
 dart run bin/task4_collections.dart
+dart run bin/task5_async.dart
 ```
 
 Програма 4 читає `data/students.csv` і записує звіт у
 `output/data_analysis_report.json`.
+Програма 5 читає `data/students.json` і зберігає оброблені дані в
+`output/processed_students.json`.
